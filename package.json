@@ -1,0 +1,12 @@
+{
+  "name": "animula-galeria",
+  "private": true,
+  "type": "module",
+  "description": "Galería de Anímula con fichas por obra (permalinks NFC/QR) de Arka Artech",
+  "scripts": {
+    "build": "node herramientas/generar.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "1.5.4"
+  }
+}

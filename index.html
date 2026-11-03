@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow State — Anímula · Arka Artech</title>
+<meta name="description" content="Serie I «Flow State» de Anímula, artista emergente mexicana. Cada pieza lleva un chip NFC que abre su ficha y su certificado de Arka Artech.">
+<link rel="canonical" href="https://animula.arkartech.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arka Artech">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Flow State — Anímula">
+<meta property="og:description" content="Serie I «Flow State» de Anímula. Cada pieza lleva un chip NFC que abre su ficha y su certificado de Arka Artech.">
+<meta property="og:url" content="https://animula.arkartech.com/">
+<meta property="og:image" content="https://animula.arkartech.com/og/galeria.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="datos/obras.js"></script>
+<script>
+  // Enlaces viejos con #FS-0X (o #<id>) abren la ficha permanente de esa obra.
+  (function () {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h || !window.ARKA_DATOS) return;
+    var o = ARKA_DATOS.obras.filter(function (x) { return x.etiqueta === h || x.id === h; })[0];
+    if (o) location.replace('/p/' + o.id + location.search);
+  })();
+</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -74,7 +98,7 @@
 
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:34px 22px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="7">
-          <a href="{{ w.hash }}" onClick="{{ w.open }}" style="display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform 380ms cubic-bezier(.2,.7,.3,1)" style-hover="transform:translateY(-5px)">
+          <a href="{{ w.href }}" style="display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform 380ms cubic-bezier(.2,.7,.3,1)" style-hover="transform:translateY(-5px)">
             <span style="display:block; width:100%; border-radius:16px; overflow:hidden; background:rgba(30,63,174,0.06); box-shadow:0 10px 28px rgba(30,63,174,0.08)">
               <span role="img" aria-label="{{ w.title }}" style="position:relative; display:grid; place-items:center; width:100%; aspect-ratio:4/5; background-image:{{ w.bg }}; background-size:cover; background-position:center">
                 <sc-if value="{{ w.pending }}" hint-placeholder-val="{{ false }}"><span style="display:flex; flex-direction:column; align-items:center; gap:12px; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(30,63,174,0.6)"><span style="display:block; width:44px; height:44px; border-radius:50%; border:1.5px solid #C87A1E"></span><span>Fotografía pendiente</span></span></sc-if>
@@ -125,7 +149,7 @@
         <span aria-hidden="true" style="display:block; width:12px; height:12px; margin-bottom:26px; border-radius:50%; background:#C87A1E"></span>
         <h2 style="margin:0 0 18px; font-weight:400; font-size:clamp(21px,5.4vw,28px); letter-spacing:0.3em; text-transform:uppercase; color:#1E3FAE">Colección con memoria</h2>
         <p style="margin:0 0 32px; max-width:44ch; font-size:19px; line-height:1.68; color:rgba(30,63,174,0.78)">Cada pieza lleva un chip NFC que la conecta con su certificado y su historia. Acercas el teléfono a la obra y la ficha se abre. Sin apps.</p>
-        <a href="https://wa.me/5210000000000" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:14px 30px; box-sizing:border-box; border-radius:999px; background:#1E3FAE; color:#FBF3E3; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; transition:background 320ms ease" style-hover="background:#16308a; color:#FBF3E3">
+        <a href="{{ wa }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:14px 30px; box-sizing:border-box; border-radius:999px; background:#1E3FAE; color:#FBF3E3; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; transition:background 320ms ease" style-hover="background:#16308a; color:#FBF3E3">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
           <span>Consultar por WhatsApp</span>
         </a>
@@ -139,154 +163,36 @@
 
   </div>
 
-  <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" style="position:fixed; inset:0; z-index:60; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#FBF3E3; animation:fs-rise 420ms cubic-bezier(.2,.7,.3,1) both">
-      <div style="width:100%; max-width:980px; margin:0 auto; padding:0 24px 80px; box-sizing:border-box">
-
-        <div style="position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; background:linear-gradient(#FBF3E3 72%, rgba(251,243,227,0))">
-          <button type="button" onClick="{{ close }}" style="display:inline-flex; align-items:center; gap:11px; min-height:44px; padding:10px 20px 10px 16px; border:1px solid rgba(30,63,174,0.3); border-radius:999px; background:transparent; font-family:inherit; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#1E3FAE; cursor:pointer; transition:border-color 300ms ease, background 300ms ease" style-hover="border-color:#C87A1E; background:rgba(200,122,30,0.10)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
-            <span>Colección</span>
-          </button>
-          <span style="font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:rgba(30,63,174,0.6)">{{ sel.code }}</span>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:44px; align-items:start; padding-top:8px">
-          <div style="display:flex; flex-direction:column; gap:16px">
-            <div role="img" aria-label="{{ sel.title }}" style="display:grid; place-items:center; background-color:rgba(30,63,174,0.06); background-image:{{ sel.bgImage }}; background-size:cover; background-position:center; width:100%; aspect-ratio:4/5; border-radius:20px; box-shadow:0 20px 50px rgba(30,63,174,0.14); transition:background-image 300ms ease"><sc-if value="{{ sel.pending }}" hint-placeholder-val="{{ false }}"><span style="display:flex; flex-direction:column; align-items:center; gap:14px; font-size:13px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(30,63,174,0.6)"><span style="display:block; width:56px; height:56px; border-radius:50%; border:1.5px solid #C87A1E"></span><span>Fotografía pendiente</span></span></sc-if></div>
-            <sc-if value="{{ sel.hasGallery }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; scroll-snap-type:x mandatory">
-                <sc-for list="{{ sel.shots }}" as="g" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ g.pick }}" aria-label="{{ g.label }}" style="flex:none; width:68px; height:68px; padding:0; border-radius:50%; border:2px solid {{ g.ring }}; background-image:{{ g.bg }}; background-size:cover; background-position:center; cursor:pointer; scroll-snap-align:start; transition:transform 260ms ease" style-hover="transform:scale(1.06)"></button>
-                </sc-for>
-              </div>
-            </sc-if>
-          </div>
-
-          <div>
-            <h2 style="margin:0 0 8px; font-weight:400; font-size:clamp(24px,6.4vw,36px); line-height:1.25; letter-spacing:0.26em; text-transform:uppercase; color:#1E3FAE">{{ sel.title }}</h2>
-            <p style="display:flex; align-items:center; gap:10px; margin:0 0 30px; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(30,63,174,0.66)">
-              <span aria-hidden="true" style="display:block; width:9px; height:9px; border-radius:50%; background:{{ sel.dot }}"></span>
-              <span>{{ sel.status }}</span>
-            </p>
-
-            <sc-if value="{{ sel.hasPoem }}" hint-placeholder-val="{{ false }}">
-              <p style="margin:0 0 36px; max-width:44ch; font-size:20px; line-height:1.68; font-style:italic; font-weight:300; color:rgba(30,63,174,0.9)">{{ sel.poem }}</p>
-            </sc-if>
-
-            <div style="display:flex; flex-direction:column; gap:13px; margin:0 0 40px">
-              <sc-for list="{{ sel.specs }}" as="s" hint-placeholder-count="5">
-                <div style="display:grid; grid-template-columns:minmax(88px, 118px) 1fr; gap:18px; align-items:baseline; padding-bottom:11px; border-bottom:1px solid rgba(30,63,174,0.12)">
-                  <span style="font-size:12px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(30,63,174,0.55)">{{ s.k }}</span>
-                  <span style="font-size:18px; line-height:1.5; color:#1E3FAE">{{ s.v }}</span>
-                </div>
-              </sc-for>
-            </div>
-
-            <div style="padding:28px 24px; border-radius:24px; border:1px solid rgba(30,63,174,0.18); background:rgba(255,255,255,0.45)">
-              <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px">
-                <span aria-hidden="true" style="display:block; width:9px; height:9px; border-radius:50%; background:#C87A1E"></span>
-                <h3 style="margin:0; font-weight:400; font-size:14px; letter-spacing:0.26em; text-transform:uppercase; color:#1E3FAE">Memoria de la pieza</h3>
-              </div>
-              <p style="margin:0 0 8px; font-size:17px; line-height:1.6; color:rgba(30,63,174,0.85)">ID de obra · <strong style="font-weight:600; letter-spacing:0.14em">{{ sel.code }}</strong></p>
-              <p style="margin:0 0 20px; font-size:17px; line-height:1.6; color:rgba(30,63,174,0.85)">Certificado phygital por Arka Artech</p>
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:20px; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(30,63,174,0.66)">
-                <span>Creación</span>
-                <span aria-hidden="true" style="display:block; width:6px; height:6px; border-radius:50%; background:rgba(30,63,174,0.4)"></span>
-                <span>Exposición</span>
-                <span aria-hidden="true" style="display:block; width:6px; height:6px; border-radius:50%; background:rgba(30,63,174,0.4)"></span>
-                <span>Colección</span>
-              </div>
-              <p style="margin:0; font-size:16px; line-height:1.6; font-style:italic; color:rgba(30,63,174,0.7)">Esta ficha se abre al acercar tu teléfono a la pieza. Sin apps.</p>
-            </div>
-
-            <sc-if value="{{ sel.available }}" hint-placeholder-val="{{ false }}"><a href="{{ sel.wa }}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:12px; margin-top:32px; min-height:48px; padding:14px 30px; box-sizing:border-box; border-radius:999px; background:#1E3FAE; color:#FBF3E3; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; transition:background 320ms ease" style-hover="background:#16308a; color:#FBF3E3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-              <span>Consultar por WhatsApp</span>
-            </a></sc-if>
-          </div>
-        </div>
-      </div>
-    </div>
-  </sc-if>
-
 </div>
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;430&quot;,&quot;height&quot;:&quot;932&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://wa.me/5210000000000&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
-const DOT = { disponible: '#0E7A4F', vendida: '#7C1F2E' };
+// Las obras viven en datos/obras.js (cargado en <head>); cada tarjeta abre su ficha permanente /p/<id>.
+const DATOS = window.ARKA_DATOS;
+const DOT = { disponible: '#0E7A4F', vendida: '#7C1F2E', 'en-exposicion': '#C87A1E' };
 const U = (f) => 'uploads/' + f;
-const CATALOG = [
-  { code:'FS-01', title:'Certeza', tech:'Acrílico sobre manta cruda', size:'170 × 90 cm', price:'$3,000 MXN', state:'disponible',
-    poem:'Describe el primer contacto a este estado de trance, acompañada siempre de la duda; la fe se convierte en la certeza de que algo es real y tangible.',
-    shots:['certeza.webp','certeza-detalle-1.webp','certeza-detalle-2.webp','certeza-proceso.webp'] },
-  { code:'FS-02', title:'Paisaje Femenina', tech:'Acrílico sobre bastidor', size:'50 × 50 cm', price:'$2,222 MXN', state:'disponible',
-    poem:'Fragmentos de una fiera, la que nace después de intentar domesticarla. Compuesta por luz, oscuridad y la divinidad.',
-    shots:['paisaje-femenina.webp','paisaje-femenina-detalle-1.webp','paisaje-femenina-detalle-2.webp'] },
-  { code:'FS-03', title:'Estrías / Grietas', tech:'Acrílico sobre bastidor', size:'90 × 60 cm', price:'$3,333 MXN', state:'disponible',
-    poem:'Evidencia de la vida en la piel, la materia y el espíritu. Nada que ocultar: lo que se rompe abre espacio a la luz. Inspirada en el término japonés Kintsugi, donde lo roto se restaura con oro, honrando su paso por la vida. Aquí se colorean esas grietas, las estrías y las penas.',
-    shots:['estrias-grietas-ambientada.webp','estrias-grietas-detalle-1.webp','estrias-grietas-detalle-2.webp','estrias-grietas-detalle-3.webp','estrias-grietas-detalle-4.webp','estrias-grietas-angulo.webp'] },
-  { code:'FS-04', title:'Room to Breathe', tech:'Acrílico sobre bastidor', size:'30 × 40 cm', price:'$2,800 MXN', state:'disponible',
-    poem:'Algo azul, algo esencial, una célula, algo que te recuerde que puedes detenerte y respirar. Algo que pueda sostener la vida.',
-    shots:['room-to-breathe.webp','room-to-breathe-detalle-1.webp','room-to-breathe-detalle-2.webp'] },
-  { code:'FS-05', title:'Untitled I', tech:'Acrílico sobre bastidor', size:'50 × 50 cm', price:'$2,000 MXN', state:'disponible',
-    shots:['untitled-i.webp','untitled-i-detalle-1.webp','untitled-i-detalle-2.webp','untitled-i-detalle-3.webp'] },
-  { code:'FS-06', title:'Untitled II', tech:'Acrílico sobre bastidor', size:'30 × 40 cm', price:'$2,222 MXN', state:'disponible',
-    shots:['untitled-ii.webp','untitled-ii-detalle-1.webp','untitled-ii-detalle-2.webp','untitled-ii-angulo.webp'] },
-  { code:'FS-07', title:'Es Amor', tech:'Acrílico sobre bastidor', size:'30 × 30 cm', price:'$3,500 MXN', state:'disponible', shots:['es-amor.webp'] }
-];
 
 class Component extends DCLogic {
-  state = { openCode: null };
-
   componentDidMount() {
     this._io = new IntersectionObserver((es) => {
       es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-shown',''); this._io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
     document.querySelectorAll('[data-reveal]').forEach((el) => this._io.observe(el));
-    this._esc = (ev) => { if (ev.key === 'Escape' && this.state.openCode) this.setOpen(null); };
-    window.addEventListener('keydown', this._esc);
   }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
-    window.removeEventListener('keydown', this._esc);
-  }
-  setOpen(code) {
-    document.body.style.overflow = code ? 'hidden' : '';
-    this.setState({ openCode: code });
   }
 
   renderVals() {
-    const wa = this.props.whatsapp ?? 'https://wa.me/5210000000000';
     const bg = (f) => f ? 'url("' + U(f) + '")' : 'none';
-    const works = CATALOG.map((w) => ({
-      ...w,
-      meta: w.tech + ' · ' + w.size,
-      dot: DOT[w.state],
-      bg: bg(w.shots[0]), pending: !w.shots.length,
-      hash: '#' + w.code,
-      open: (e) => { e.preventDefault(); this.setState({ shot: 0 }); this.setOpen(w.code); }
+    const works = DATOS.obras.map((o) => ({
+      title: o.titulo,
+      meta: o.tecnica + ' · ' + o.medidas,
+      dot: DOT[o.estado] || '#C87A1E',
+      bg: bg(o.tomas[0]), pending: !o.tomas.length,
+      href: '/p/' + o.id
     }));
-    const f = works.find((w) => w.code === this.state.openCode);
-    const i = this.state.shot || 0;
-    const sel = f ? {
-      ...f,
-      status: f.state === 'vendida' ? 'Vendida' : 'Disponible',
-      available: f.state === 'disponible',
-      hasPoem: !!f.poem, pending: !f.shots.length,
-      wa: wa + '?text=' + encodeURIComponent('Hola, me interesa la obra ' + f.title + ' (' + f.code + ') de Anímula.'),
-      bgImage: bg(f.shots[Math.min(i, f.shots.length - 1)]),
-      hasGallery: f.shots.length > 1,
-      shots: f.shots.map((s, n) => ({ bg: bg(s), label: 'Toma ' + (n + 1), ring: n === i ? '#C87A1E' : 'rgba(30,63,174,0.15)', pick: () => this.setState({ shot: n }) })),
-      specs: [
-        { k: 'Técnica', v: f.tech },
-        { k: 'Medidas', v: f.size },
-        { k: 'Serie', v: 'Flow State · Serie I' },
-        { k: 'Estado', v: f.state === 'vendida' ? 'Vendida' : 'Disponible' },
-        { k: 'Precio', v: f.state === 'vendida' ? 'Vendida' : f.price }
-      ]
-    } : null;
-    return { works, sel: sel || {}, isOpen: !!sel, close: () => this.setOpen(null) };
+    return { works, wa: 'https://wa.me/' + DATOS.whatsapp };
   }
 }
 
