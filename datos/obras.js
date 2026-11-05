@@ -89,7 +89,11 @@
         ],
         tomas: ['estrias-grietas-ambientada.webp', 'estrias-grietas-detalle-1.webp', 'estrias-grietas-detalle-2.webp', 'estrias-grietas-detalle-3.webp', 'estrias-grietas-detalle-4.webp', 'estrias-grietas-angulo.webp'],
         emision: EMISION,
-        historial: [{ fecha: '20 de agosto de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+        historial: [
+          { fecha: '20 de agosto de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
+          EXPOSICION,
+          { fecha: '4 de noviembre de 2026', evento: 'Colección', detalle: 'Colección privada' }
+        ] },
 
       { id: '2611-04', etiqueta: 'FS-04', titulo: 'Room to Breathe',
         tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,800 MXN', estado: 'disponible',
