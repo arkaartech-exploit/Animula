@@ -81,7 +81,7 @@
         historial: [{ fecha: '16 de abril de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-03', etiqueta: 'FS-03', titulo: 'Estrías / Grietas',
-        tecnica: 'Acrílico sobre bastidor', medidas: '90 × 60 cm', precio: '$3,333 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '90 × 60 cm', precio: '$3,333 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         poema: 'Evidencia de la vida en la piel, la materia y el espíritu. Nada que ocultar: lo que se rompe abre espacio a la luz. Inspirada en el término japonés Kintsugi, donde lo roto se restaura con oro, honrando su paso por la vida. Aquí se colorean esas grietas, las estrías y las penas.',
         relato: [
