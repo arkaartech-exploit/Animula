@@ -35,7 +35,8 @@ Las direcciones viejas siguen funcionando: la galería en `/`, `artista.html`, `
 
 1. Sube las fotos a `uploads/` (WebP, nombre en minúsculas con guiones). La primera de la lista será la principal.
 2. En `datos/obras.js`, copia el bloque de una obra al final de `obras` y llénalo. El `id` es el siguiente consecutivo de Arka para el mes de certificación (pídelo al registro de Arka: el consecutivo es global entre artistas).
-3. (Opcional) Genera la imagen para compartir: `powershell -File herramientas\og-jpg.ps1` y sube `og/<id>.jpg`. Sin ella se usa la foto principal.
+   El texto de la obra va en `poema` (cursiva) y la obra en palabras de la artista en `relato` (un elemento por párrafo); ambos son opcionales. El texto de la serie vive en `textos.serie` y se muestra plegado en todas las fichas.
+3. (Opcional) Genera la imagen para compartir: `powershell -File herramientas\og-jpg.ps1 -Ids <id>` y sube `og/<id>.jpg`. Sin ella se usa la foto principal.
 4. Haz commit en una rama. El preview de Vercel mostrará `/p/<id>`; el log del build lista los `TODO:` pendientes.
 5. En `Arka-Proyect/Arkartech homepage estructura/vercel.json`, agrega la redirección `/p/<id>` → `https://animula.arkartech.com/p/<id>` (copia una línea existente).
 6. Tras publicar en producción: graba el chip con la URL `?src=nfc` y manda a imprimir `qr/<id>.svg` para la cédula. Ambas están en `qr/permalinks.csv`.

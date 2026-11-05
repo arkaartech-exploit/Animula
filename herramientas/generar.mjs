@@ -44,18 +44,33 @@ function validar(D) {
   if (errores.length) throw new Error('Errores en datos/obras.js:\n  - ' + errores.join('\n  - '));
 }
 
-// Ancho y alto de una imagen WebP leyendo su cabecera (evita saltos al cargar).
-function medidasWebp(archivo) {
+// Ancho y alto de una imagen WebP o JPEG leyendo su cabecera (evita saltos al cargar).
+function medidasImagen(archivo) {
   try {
     const b = fs.readFileSync(archivo);
-    if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
-    const tipo = b.toString('ascii', 12, 16);
-    if (tipo === 'VP8 ') return { ancho: b.readUInt16LE(26) & 0x3fff, alto: b.readUInt16LE(28) & 0x3fff };
-    if (tipo === 'VP8L') { const v = b.readUInt32LE(21); return { ancho: (v & 0x3fff) + 1, alto: ((v >> 14) & 0x3fff) + 1 }; }
-    if (tipo === 'VP8X') return { ancho: 1 + b.readUIntLE(24, 3), alto: 1 + b.readUIntLE(27, 3) };
+    if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const tipo = b.toString('ascii', 12, 16);
+      if (tipo === 'VP8 ') return { ancho: b.readUInt16LE(26) & 0x3fff, alto: b.readUInt16LE(28) & 0x3fff };
+      if (tipo === 'VP8L') { const v = b.readUInt32LE(21); return { ancho: (v & 0x3fff) + 1, alto: ((v >> 14) & 0x3fff) + 1 }; }
+      if (tipo === 'VP8X') return { ancho: 1 + b.readUIntLE(24, 3), alto: 1 + b.readUIntLE(27, 3) };
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      // Recorre los segmentos hasta el SOF (baseline o progresivo), que trae alto y ancho.
+      let i = 2;
+      while (i + 9 < b.length) {
+        if (b[i] !== 0xff) return null;
+        const marca = b[i + 1];
+        if (marca >= 0xc0 && marca <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marca)) {
+          return { alto: b.readUInt16BE(i + 5), ancho: b.readUInt16BE(i + 7) };
+        }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
   } catch { /* sin medidas */ }
   return null;
 }
+
+const TIPOS = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
 
 // Para la vista previa de WhatsApp se prefiere og/<id>.jpg (1200×630); si no
 // existe se usa la foto principal.
@@ -63,8 +78,8 @@ function imagenOg(D, id, foto) {
   const jpg = path.join(RAIZ, 'og', `${id}.jpg`);
   if (fs.existsSync(jpg)) return { url: `${D.sitio}/og/${id}.jpg`, tipo: 'image/jpeg', ancho: 1200, alto: 630 };
   if (!foto) return null;
-  const m = medidasWebp(path.join(RAIZ, 'uploads', foto));
-  return { url: `${D.sitio}/uploads/${foto}`, tipo: foto.endsWith('.webp') ? 'image/webp' : null, ...(m || {}) };
+  const m = medidasImagen(path.join(RAIZ, 'uploads', foto));
+  return { url: `${D.sitio}/uploads/${foto}`, tipo: TIPOS[path.extname(foto).toLowerCase()] || null, ...(m || {}) };
 }
 
 function escribir(destino, contenido) {
@@ -101,7 +116,7 @@ async function main() {
     const foto = o.tomas?.[0];
     const html = renderFicha(o, D, {
       imagenOg: imagenOg(D, o.id, foto),
-      medidasPrincipal: foto ? medidasWebp(path.join(RAIZ, 'uploads', foto)) : null
+      medidasPrincipal: foto ? medidasImagen(path.join(RAIZ, 'uploads', foto)) : null
     });
     escribir(path.join(SALIDA, 'p', o.id, 'index.html'), html);
   }

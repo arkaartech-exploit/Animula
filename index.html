@@ -187,7 +187,7 @@ class Component extends DCLogic {
     const bg = (f) => f ? 'url("' + U(f) + '")' : 'none';
     const works = DATOS.obras.map((o) => ({
       title: o.titulo,
-      meta: o.tecnica + ' · ' + o.medidas,
+      meta: [o.tecnica, o.medidas].filter((v) => v && !/^TODO/.test(v)).join(' · '),
       dot: DOT[o.estado] || '#C87A1E',
       bg: bg(o.tomas[0]), pending: !o.tomas.length,
       href: '/p/' + o.id

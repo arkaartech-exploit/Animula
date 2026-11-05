@@ -2,9 +2,13 @@
 # que no siempre muestra imágenes WebP. Coloca la foto principal completa, sin
 # recortar, sobre el fondo crema de la galería.
 #
-# Uso (Windows, desde la raíz del repo):  powershell -File herramientas\og-jpg.ps1
+# Uso (Windows, desde la raíz del repo):
+#   powershell -File herramientas\og-jpg.ps1                 → todas las obras y la galería
+#   powershell -File herramientas\og-jpg.ps1 -Ids 2611-08    → solo las obras indicadas
 # Requiere Node (para leer datos/obras.js) y el decodificador WebP de Windows.
-# Es opcional: si falta og/<id>.jpg, la ficha usa la foto principal en WebP.
+# Es opcional: si falta og/<id>.jpg, la ficha usa la foto principal.
+
+param([string[]]$Ids)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationCore, WindowsBase
@@ -19,6 +23,7 @@ $fondo = New-Object Windows.Media.SolidColorBrush ([Windows.Media.Color]::FromRg
 $lista = & node (Join-Path $raiz 'herramientas\generar.mjs') --lista-og
 foreach ($linea in $lista) {
   $id, $foto = $linea -split "`t"
+  if ($Ids -and ($Ids -notcontains $id)) { continue }
   $origen = Join-Path $raiz "uploads\$foto"
   $fs = [IO.File]::OpenRead($origen)
   try {

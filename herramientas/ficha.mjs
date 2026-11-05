@@ -45,6 +45,15 @@ const ESTILOS = `
   .estado { display:flex; align-items:center; gap:10px; margin:0 0 28px; font-size:14px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(30,63,174,0.66); }
   .punto { display:block; flex:none; width:9px; height:9px; border-radius:50%; }
   .poema { margin:0 0 32px; max-width:44ch; font-size:20px; line-height:1.68; font-style:italic; font-weight:300; color:rgba(30,63,174,0.9); }
+  .relato { margin:0 0 32px; max-width:46ch; }
+  .relato h2, .serie summary { display:flex; align-items:center; gap:10px; margin:0 0 14px; font-weight:400; font-size:13px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(30,63,174,0.7); }
+  .relato p, .serie p { margin:0 0 14px; font-size:18px; line-height:1.65; color:rgba(30,63,174,0.85); }
+  .serie { margin:0 0 32px; border-top:1px solid var(--linea); border-bottom:1px solid var(--linea); }
+  .serie summary { margin:0; min-height:48px; cursor:pointer; list-style:none; justify-content:space-between; }
+  .serie summary::-webkit-details-marker { display:none; }
+  .serie summary::after { content:'+'; font-size:20px; letter-spacing:0; color:var(--acento); }
+  .serie[open] summary::after { content:'−'; }
+  .serie > div { padding:4px 0 6px; max-width:46ch; }
   .pares { display:flex; flex-direction:column; gap:12px; margin:0 0 32px; }
   .par { display:grid; grid-template-columns:minmax(92px, 124px) 1fr; gap:16px; align-items:baseline; padding-bottom:11px; border-bottom:1px solid var(--linea); margin:0; }
   .par dt { font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(30,63,174,0.55); }
@@ -141,7 +150,13 @@ export function renderFicha(obra, D, extra = {}) {
   const tomas = obra.tomas || [];
   const altBase = `${obra.titulo} — ${D.artista}`;
 
-  const descripcion = recortar([`${obra.tecnica} · ${obra.medidas}.`, obra.poema || `Serie ${D.serie} de ${D.artista}.`].join(' '), 200);
+  const relato = (obra.relato || []).filter((p) => !vacio(p));
+  const serie = (D.textos.serie || []).filter((p) => !vacio(p));
+
+  // La descripción para compartir omite los datos pendientes (TODO).
+  const datosFicha = [obra.tecnica, obra.medidas].filter((v) => !vacio(v) && !esTodo(v)).join(' · ');
+  const texto = obra.poema || relato[0] || `Serie ${D.serie} de ${D.artista}.`;
+  const descripcion = recortar([datosFicha && `${datosFicha}.`, texto].filter(Boolean).join(' '), 200);
   const titulo = `${obra.titulo} — ${D.artista} · Ficha ${obra.id}`;
 
   const pares = [
@@ -202,6 +217,18 @@ ${FUENTES}
       <p class="estado"><span class="punto" aria-hidden="true" style="background:${PUNTOS[obra.estado] || '#C87A1E'}"></span><span>${esc(estado)}</span></p>
 
       ${vacio(obra.poema) ? '' : `<p class="poema">${valor(obra.poema)}</p>`}
+
+      ${relato.length ? `<section class="relato" aria-labelledby="relato">
+        <h2 id="relato">${PUNTO_ACENTO}En palabras de ${esc(D.artista)}</h2>
+        ${relato.map((p) => `<p>${valor(p)}</p>`).join('\n        ')}
+      </section>` : ''}
+
+      ${serie.length ? `<details class="serie">
+        <summary><span>Sobre ${esc(D.serie)}</span></summary>
+        <div>
+          ${serie.map((p) => `<p>${valor(p)}</p>`).join('\n          ')}
+        </div>
+      </details>` : ''}
 
       <dl class="pares">
         ${pares.map(([k, v]) => `<div class="par"><dt>${esc(k)}</dt><dd>${valor(v)}</dd></div>`).join('\n        ')}
