@@ -92,7 +92,7 @@
         historial: [
           { fecha: '20 de agosto de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
           EXPOSICION,
-          { fecha: '4 de noviembre de 2026', evento: 'Colección', detalle: 'Colección privada' }
+          { fecha: '4 de noviembre de 2026', evento: 'Colección', detalle: 'Colección Mario Adán' }
         ] },
 
       { id: '2611-04', etiqueta: 'FS-04', titulo: 'Room to Breathe',
