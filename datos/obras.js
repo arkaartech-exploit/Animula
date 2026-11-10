@@ -139,7 +139,7 @@
         historial: [{ fecha: '6 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-08', etiqueta: 'FS-08', titulo: 'Espiral',
-        tecnica: 'TODO: técnica y soporte', medidas: 'TODO: medidas', precio: '', estado: 'disponible', // TODO: confirmar estado y precio
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'disponible',
         anio: '2025', pieza: 'TODO: ¿pieza única o edición?', firma: 'Al reverso',
         relato: [
           'El tiempo tiene tintes verdes, azules, amarillos y tonos entre ellos.',
