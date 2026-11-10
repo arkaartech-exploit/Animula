@@ -140,7 +140,7 @@
 
       { id: '2611-08', etiqueta: 'FS-08', titulo: 'Espiral',
         tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'disponible',
-        anio: '2025', pieza: 'TODO: ¿pieza única o edición?', firma: 'Al reverso',
+        anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'El tiempo tiene tintes verdes, azules, amarillos y tonos entre ellos.',
           'El tiempo es un espiral, todo momento y todo minuto se puede visitar una y otra vez, asegúrate de estar consciente cuando regrese este momento.'
