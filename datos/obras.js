@@ -155,7 +155,7 @@
         anio: '2026', pieza: 'Única · Tríptico', firma: 'Al reverso',
         serie: '', // No fue parte de Flow State
         tomas: ['enso.webp'],
-        emision: EMISION,
+        emision: '15 de diciembre de 2026',
         historial: [
           { fecha: '2026', evento: 'Creación', detalle: 'Anímula' },
           { fecha: '18 de noviembre de 2026', evento: 'Colección', detalle: 'Colección privada' }
