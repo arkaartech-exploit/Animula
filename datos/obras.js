@@ -46,11 +46,12 @@
     /*
      * id         Identificador canónico de Arka (AAMM-NN): mes de certificación + consecutivo
      *            global de Arka. Es parte del permalink: NUNCA lo cambies una vez grabado el chip.
-     * etiqueta   Código de la exposición (FS-01…). Solo informativo.
+     * etiqueta   Código de la exposición (FS-01…). Solo informativo; se omite si la obra no tuvo código.
      * estado     disponible | vendida | en-exposicion
      * precio     Texto libre. Vacío = "Precio a consultar".
      * poema      Texto de la obra (se muestra en cursiva). Opcional.
      * relato     La obra en palabras de la artista; un elemento por párrafo. Opcional.
+     * serie      Opcional. Si falta, la obra es de la serie del sitio; '' si no pertenece a ninguna.
      * tomas      Fotos en uploads/; la primera es la principal.
      * historial  Lista cronológica; agrega pasos al final (p. ej. { fecha, evento: 'Colección', detalle }).
      */
@@ -147,7 +148,18 @@
         ],
         tomas: ['espiral.jpg', 'espiral-detalle-1.jpg', 'espiral-detalle-2.jpg'],
         emision: EMISION,
-        historial: [{ fecha: '2 de abril de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] }
+        historial: [{ fecha: '2 de abril de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+
+      { id: '2612-01', titulo: 'Ensō',
+        tecnica: 'Acrílico sobre manta cruda', medidas: '3 piezas de 64 × 12 cm', precio: '', estado: 'vendida',
+        anio: '2026', pieza: 'Única · Tríptico', firma: 'Al reverso',
+        serie: '', // No fue parte de Flow State
+        tomas: ['enso.webp'],
+        emision: EMISION,
+        historial: [
+          { fecha: '2026', evento: 'Creación', detalle: 'Anímula' },
+          { fecha: '18 de noviembre de 2026', evento: 'Colección', detalle: 'Colección particular' }
+        ] }
     ]
   };
 })();

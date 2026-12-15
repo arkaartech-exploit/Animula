@@ -151,11 +151,14 @@ export function renderFicha(obra, D, extra = {}) {
   const altBase = `${obra.titulo} — ${D.artista}`;
 
   const relato = (obra.relato || []).filter((p) => !vacio(p));
-  const serie = (D.textos.serie || []).filter((p) => !vacio(p));
+  // Una obra puede declarar otra serie, o '' si no pertenece a ninguna; si no lo dice, es de la serie del sitio.
+  // El texto de la serie (textos.serie) solo se muestra en las obras de la serie del sitio.
+  const serieObra = obra.serie === undefined ? D.serie : obra.serie;
+  const serie = serieObra === D.serie ? (D.textos.serie || []).filter((p) => !vacio(p)) : [];
 
   // La descripción para compartir omite los datos pendientes (TODO).
   const datosFicha = [obra.tecnica, obra.medidas].filter((v) => !vacio(v) && !esTodo(v)).join(' · ');
-  const texto = obra.poema || relato[0] || `Serie ${D.serie} de ${D.artista}.`;
+  const texto = obra.poema || relato[0] || (vacio(serieObra) ? `Obra de ${D.artista}.` : `Serie ${serieObra} de ${D.artista}.`);
   const descripcion = recortar([datosFicha && `${datosFicha}.`, texto].filter(Boolean).join(' '), 200);
   const titulo = `${obra.titulo} — ${D.artista} · Ficha ${obra.id}`;
 
@@ -163,7 +166,7 @@ export function renderFicha(obra, D, extra = {}) {
     ['Técnica y soporte', obra.tecnica],
     ['Medidas', obra.medidas],
     ['Año', obra.anio],
-    ['Serie', D.serie],
+    ['Serie', serieObra],
     ['Pieza', obra.pieza],
     ['Firma', obra.firma],
     ['Estado', estado],
