@@ -158,7 +158,7 @@
         emision: EMISION,
         historial: [
           { fecha: '2026', evento: 'Creación', detalle: 'Anímula' },
-          { fecha: '18 de noviembre de 2026', evento: 'Colección', detalle: 'Colección particular' }
+          { fecha: '18 de noviembre de 2026', evento: 'Colección', detalle: 'Colección privada' }
         ] }
     ]
   };
