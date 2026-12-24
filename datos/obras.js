@@ -119,7 +119,7 @@
         historial: [{ fecha: '17 de mayo de 2026', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-06', etiqueta: 'FS-06', titulo: 'Untitled II',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'no-disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'Experimentación, experimentación, experimentación! Sólo eso! De eso se trata, de hacerlo con todo sin importar el resultado.'
@@ -129,7 +129,7 @@
         historial: [{ fecha: '4 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-07', etiqueta: 'FS-07', titulo: 'Es Amor',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 30 cm', precio: '$3,500 MXN', estado: 'no-disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 30 cm', precio: '$3,500 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'Todo un camino recorrido, al llegar y recordarlo todo, cuestionarlo y cuestionar mi presencia en ese viaje, solamente llegué a una conclusión:',
@@ -140,7 +140,7 @@
         historial: [{ fecha: '6 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-08', etiqueta: 'FS-08', titulo: 'Espiral',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'no-disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'El tiempo tiene tintes verdes, azules, amarillos y tonos entre ellos.',
