@@ -3,8 +3,10 @@
 // leen los metadatos sin ejecutar JavaScript, y la ficha se ve completa aunque
 // el script final no cargue.
 
-const ESTADOS = { disponible: 'Disponible', vendida: 'Vendida', donada: 'Donada a Arka', 'en-exposicion': 'En exposición' };
-const PUNTOS = { disponible: '#0E7A4F', vendida: '#7C1F2E', donada: '#C87A1E', 'en-exposicion': '#C87A1E' };
+const ESTADOS = { disponible: 'Disponible', vendida: 'Vendida', donada: 'Donada a Arka', 'no-disponible': 'No disponible', 'en-exposicion': 'En exposición' };
+const PUNTOS = { disponible: '#0E7A4F', vendida: '#7C1F2E', donada: '#C87A1E', 'no-disponible': '#7E8BB5', 'en-exposicion': '#C87A1E' };
+// Lista de la galería según el estado; lo que no está aquí sigue a la venta (igual que en index.html).
+const LISTAS = { vendida: 'vendidas', donada: 'no-disponibles', 'no-disponible': 'no-disponibles' };
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -146,9 +148,9 @@ function cabecera({ titulo, descripcion, url, imagen }) {
 export function renderFicha(obra, D, extra = {}) {
   const permalink = D.permalink + obra.id;
   const estado = ESTADOS[obra.estado] || obra.estado;
-  const disponible = !['vendida', 'donada'].includes(obra.estado);
+  const disponible = !LISTAS[obra.estado];
   // Regresa a la lista de la galería donde está esta obra.
-  const lista = disponible ? '/#disponibles' : '/#vendidas';
+  const lista = `/#${LISTAS[obra.estado] || 'disponibles'}`;
   const tomas = obra.tomas || [];
   const altBase = `${obra.titulo} — ${D.artista}`;
 
