@@ -3,8 +3,8 @@
 // leen los metadatos sin ejecutar JavaScript, y la ficha se ve completa aunque
 // el script final no cargue.
 
-const ESTADOS = { disponible: 'Disponible', vendida: 'Vendida', 'en-exposicion': 'En exposición' };
-const PUNTOS = { disponible: '#0E7A4F', vendida: '#7C1F2E', 'en-exposicion': '#C87A1E' };
+const ESTADOS = { disponible: 'Disponible', vendida: 'Vendida', donada: 'Donada a Arka', 'en-exposicion': 'En exposición' };
+const PUNTOS = { disponible: '#0E7A4F', vendida: '#7C1F2E', donada: '#C87A1E', 'en-exposicion': '#C87A1E' };
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -146,7 +146,7 @@ function cabecera({ titulo, descripcion, url, imagen }) {
 export function renderFicha(obra, D, extra = {}) {
   const permalink = D.permalink + obra.id;
   const estado = ESTADOS[obra.estado] || obra.estado;
-  const disponible = obra.estado !== 'vendida';
+  const disponible = !['vendida', 'donada'].includes(obra.estado);
   // Regresa a la lista de la galería donde está esta obra.
   const lista = disponible ? '/#disponibles' : '/#vendidas';
   const tomas = obra.tomas || [];
@@ -172,7 +172,7 @@ export function renderFicha(obra, D, extra = {}) {
     ['Pieza', obra.pieza],
     ['Firma', obra.firma],
     ['Estado', estado],
-    obra.estado === 'vendida' ? null : ['Precio', vacio(obra.precio) ? 'Precio a consultar' : obra.precio]
+    !disponible ? null : ['Precio', vacio(obra.precio) ? 'Precio a consultar' : obra.precio]
   ].filter((p) => p && !vacio(p[1]));
 
   const memoria = [

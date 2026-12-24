@@ -179,13 +179,14 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;430&quot;,&quot;height&quot;:&quot;932&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://wa.me/5210000000000&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 // Las obras viven en datos/obras.js (cargado en <head>); cada tarjeta abre su ficha permanente /p/<id>.
 const DATOS = window.ARKA_DATOS;
-const DOT = { disponible: '#0E7A4F', vendida: '#7C1F2E', 'en-exposicion': '#C87A1E' };
+const DOT = { disponible: '#0E7A4F', vendida: '#7C1F2E', donada: '#C87A1E', 'en-exposicion': '#C87A1E' };
 const U = (f) => 'uploads/' + f;
 
-// Listas de la galería. Cada una tiene su enlace: /#disponibles y /#vendidas.
+// Listas de la galería. Cada una tiene su enlace: /#disponibles y /#vendidas (vendidas y donadas).
+const FUERA_DE_VENTA = ['vendida', 'donada'];
 const FILTROS = [
-  { clave: 'disponibles', nombre: 'Disponibles', dot: DOT.disponible, incluye: (o) => o.estado !== 'vendida' },
-  { clave: 'vendidas', nombre: 'Vendidas', dot: DOT.vendida, incluye: (o) => o.estado === 'vendida' }
+  { clave: 'disponibles', nombre: 'Disponibles', dot: DOT.disponible, incluye: (o) => !FUERA_DE_VENTA.includes(o.estado) },
+  { clave: 'vendidas', nombre: 'Vendidas', dot: DOT.vendida, incluye: (o) => FUERA_DE_VENTA.includes(o.estado) }
 ];
 const filtroDelEnlace = () => (FILTROS.find((f) => '#' + f.clave === location.hash) || {}).clave;
 
@@ -224,7 +225,7 @@ class Component extends DCLogic {
     }));
     const works = DATOS.obras.filter(actual.incluye).map((o) => ({
       title: o.titulo,
-      meta: [o.tecnica, o.medidas].filter((v) => v && !/^TODO/.test(v)).join(' · '),
+      meta: [o.tecnica, o.medidas, o.estado === 'donada' && 'Donada a Arka'].filter((v) => v && !/^TODO/.test(v)).join(' · '),
       dot: DOT[o.estado] || '#C87A1E',
       bg: bg(o.tomas[0]), pending: !o.tomas.length,
       href: '/p/' + o.id

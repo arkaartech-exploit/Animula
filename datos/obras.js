@@ -47,7 +47,7 @@
      * id         Identificador canónico de Arka (AAMM-NN): mes de certificación + consecutivo
      *            global de Arka. Es parte del permalink: NUNCA lo cambies una vez grabado el chip.
      * etiqueta   Código de la exposición (FS-01…). Solo informativo; se omite si la obra no tuvo código.
-     * estado     disponible | vendida | en-exposicion
+     * estado     disponible | vendida | donada (a Arka) | en-exposicion
      * precio     Texto libre. Vacío = "Precio a consultar".
      * poema      Texto de la obra (se muestra en cursiva). Opcional.
      * relato     La obra en palabras de la artista; un elemento por párrafo. Opcional.
@@ -97,7 +97,7 @@
         ] },
 
       { id: '2611-04', etiqueta: 'FS-04', titulo: 'Room to Breathe',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,800 MXN', estado: 'vendida',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,800 MXN', estado: 'donada',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         poema: 'Algo azul, algo esencial, una célula, algo que te recuerde que puedes detenerte y respirar. Algo que pueda sostener la vida.',
         relato: [
