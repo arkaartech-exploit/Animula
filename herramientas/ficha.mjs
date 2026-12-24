@@ -147,6 +147,8 @@ export function renderFicha(obra, D, extra = {}) {
   const permalink = D.permalink + obra.id;
   const estado = ESTADOS[obra.estado] || obra.estado;
   const disponible = obra.estado !== 'vendida';
+  // Regresa a la lista de la galería donde está esta obra.
+  const lista = disponible ? '/#disponibles' : '/#vendidas';
   const tomas = obra.tomas || [];
   const altBase = `${obra.titulo} — ${D.artista}`;
 
@@ -200,7 +202,7 @@ ${FUENTES}
 <div class="pagina">
 
   <nav class="barra" aria-label="Navegación">
-    <a class="pill" href="/#coleccion">${FLECHA}<span>Colección</span></a>
+    <a class="pill" href="${lista}">${FLECHA}<span>Colección</span></a>
     <span class="codigo">${esc(obra.etiqueta || '')}${obra.etiqueta ? ' · ' : ''}${esc(obra.id)}</span>
   </nav>
 
@@ -267,7 +269,7 @@ ${FUENTES}
   </main>
 
   <footer class="pie">
-    <a class="pill" href="/#coleccion">${FLECHA}<span>Ver la colección completa</span></a>
+    <a class="pill" href="/#disponibles">${FLECHA}<span>Ver obras disponibles</span></a>
     <p>${esc(D.emisor)} · Morelia</p>
   </footer>
 

@@ -96,6 +96,16 @@
       <p style="margin:0 0 14px; max-width:46ch; font-size:19px; line-height:1.65; color:rgba(30,63,174,0.78)">Los títulos son creados conforme al estado, concepto, emoción e impulso que se desea encarnar durante el tiempo de creación y transmitir al observador durante la exposición.</p>
       <p style="margin:0 0 40px; font-size:13px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(30,63,174,0.6)">Serie I · Flow State · Octubre 2026</p>
 
+      <div role="group" aria-label="Filtrar obras" style="display:flex; flex-wrap:wrap; gap:10px; margin:0 0 34px">
+        <sc-for list="{{ filtros }}" as="f" hint-placeholder-count="2">
+          <button type="button" onClick="{{ f.elegir }}" aria-pressed="{{ f.activo }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 18px; box-sizing:border-box; border:1px solid {{ f.borde }}; border-radius:999px; background:{{ f.fondo }}; color:{{ f.texto }}; font-family:inherit; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:background 300ms ease, color 300ms ease, border-color 300ms ease" style-hover="border-color:#C87A1E">
+            <span aria-hidden="true" style="display:block; flex:none; width:8px; height:8px; border-radius:50%; background:{{ f.dot }}"></span>
+            <span>{{ f.nombre }}</span>
+            <span style="letter-spacing:0; opacity:0.75">{{ f.total }}</span>
+          </button>
+        </sc-for>
+      </div>
+
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:34px 22px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="7">
           <a href="{{ w.href }}" style="display:flex; flex-direction:column; gap:14px; color:inherit; transition:transform 380ms cubic-bezier(.2,.7,.3,1)" style-hover="transform:translateY(-5px)">
@@ -172,8 +182,20 @@ const DATOS = window.ARKA_DATOS;
 const DOT = { disponible: '#0E7A4F', vendida: '#7C1F2E', 'en-exposicion': '#C87A1E' };
 const U = (f) => 'uploads/' + f;
 
+// Listas de la galería. Cada una tiene su enlace: /#disponibles y /#vendidas.
+const FILTROS = [
+  { clave: 'disponibles', nombre: 'Disponibles', dot: DOT.disponible, incluye: (o) => o.estado !== 'vendida' },
+  { clave: 'vendidas', nombre: 'Vendidas', dot: DOT.vendida, incluye: (o) => o.estado === 'vendida' }
+];
+const filtroDelEnlace = () => (FILTROS.find((f) => '#' + f.clave === location.hash) || {}).clave;
+
 class Component extends DCLogic {
+  state = { filtro: filtroDelEnlace() || 'disponibles' };
+
   componentDidMount() {
+    if (filtroDelEnlace() || location.hash === '#coleccion') document.getElementById('coleccion').scrollIntoView();
+    this._hash = () => { const clave = filtroDelEnlace(); if (clave) this.setState({ filtro: clave }); };
+    window.addEventListener('hashchange', this._hash);
     this._io = new IntersectionObserver((es) => {
       es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-shown',''); this._io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
@@ -181,18 +203,33 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
+    window.removeEventListener('hashchange', this._hash);
+  }
+  elegir(clave) {
+    history.replaceState(null, '', '#' + clave);
+    this.setState({ filtro: clave });
   }
 
   renderVals() {
     const bg = (f) => f ? 'url("' + U(f) + '")' : 'none';
-    const works = DATOS.obras.map((o) => ({
+    const actual = FILTROS.find((f) => f.clave === this.state.filtro);
+    const filtros = FILTROS.map((f) => ({
+      nombre: f.nombre, dot: f === actual ? '#FBF3E3' : f.dot,
+      total: DATOS.obras.filter(f.incluye).length,
+      activo: f === actual ? 'true' : 'false',
+      fondo: f === actual ? '#1E3FAE' : 'transparent',
+      texto: f === actual ? '#FBF3E3' : '#1E3FAE',
+      borde: f === actual ? '#1E3FAE' : 'rgba(30,63,174,0.3)',
+      elegir: () => this.elegir(f.clave)
+    }));
+    const works = DATOS.obras.filter(actual.incluye).map((o) => ({
       title: o.titulo,
       meta: [o.tecnica, o.medidas].filter((v) => v && !/^TODO/.test(v)).join(' · '),
       dot: DOT[o.estado] || '#C87A1E',
       bg: bg(o.tomas[0]), pending: !o.tomas.length,
       href: '/p/' + o.id
     }));
-    return { works, wa: 'https://wa.me/' + DATOS.whatsapp };
+    return { works, filtros, wa: 'https://wa.me/' + DATOS.whatsapp };
   }
 }
 
