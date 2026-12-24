@@ -57,7 +57,7 @@
      */
     obras: [
       { id: '2611-01', etiqueta: 'FS-01', titulo: 'Certeza',
-        tecnica: 'Acrílico sobre manta cruda', medidas: '170 × 90 cm', precio: '$3,000 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre manta cruda', medidas: '170 × 90 cm', precio: '$3,000 MXN', estado: 'vendida',
         anio: '2026', pieza: 'Única', firma: 'Al reverso',
         poema: 'Describe el primer contacto a este estado de trance, acompañada siempre de la duda; la fe se convierte en la certeza de que algo es real y tangible.',
         relato: [
@@ -97,7 +97,7 @@
         ] },
 
       { id: '2611-04', etiqueta: 'FS-04', titulo: 'Room to Breathe',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,800 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,800 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         poema: 'Algo azul, algo esencial, una célula, algo que te recuerde que puedes detenerte y respirar. Algo que pueda sostener la vida.',
         relato: [
@@ -119,7 +119,7 @@
         historial: [{ fecha: '17 de mayo de 2026', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-06', etiqueta: 'FS-06', titulo: 'Untitled II',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'Experimentación, experimentación, experimentación! Sólo eso! De eso se trata, de hacerlo con todo sin importar el resultado.'
@@ -129,7 +129,7 @@
         historial: [{ fecha: '4 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-07', etiqueta: 'FS-07', titulo: 'Es Amor',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 30 cm', precio: '$3,500 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 30 cm', precio: '$3,500 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'Todo un camino recorrido, al llegar y recordarlo todo, cuestionarlo y cuestionar mi presencia en ese viaje, solamente llegué a una conclusión:',
@@ -140,7 +140,7 @@
         historial: [{ fecha: '6 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-08', etiqueta: 'FS-08', titulo: 'Espiral',
-        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'vendida',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'El tiempo tiene tintes verdes, azules, amarillos y tonos entre ellos.',
