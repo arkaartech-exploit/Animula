@@ -105,7 +105,11 @@
         ],
         tomas: ['room-to-breathe.webp', 'room-to-breathe-detalle-1.webp', 'room-to-breathe-detalle-2.webp'],
         emision: EMISION,
-        historial: [{ fecha: '11 de septiembre de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+        historial: [
+          { fecha: '11 de septiembre de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
+          EXPOSICION,
+          { fecha: '', evento: 'Donación', detalle: 'Colección Arka Artech' }
+        ] },
 
       { id: '2611-05', etiqueta: 'FS-05', titulo: 'Untitled I',
         tecnica: 'Acrílico sobre bastidor', medidas: '50 × 50 cm', precio: '$4,444 MXN', estado: 'disponible',
@@ -126,7 +130,11 @@
         ],
         tomas: ['untitled-ii.webp', 'untitled-ii-detalle-1.webp', 'untitled-ii-detalle-2.webp', 'untitled-ii-angulo.webp'],
         emision: EMISION,
-        historial: [{ fecha: '4 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+        historial: [
+          { fecha: '4 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
+          EXPOSICION,
+          { fecha: '', evento: 'Colección', detalle: 'Colección Regina López' }
+        ] },
 
       { id: '2611-07', etiqueta: 'FS-07', titulo: 'Es Amor',
         tecnica: 'Acrílico sobre bastidor', medidas: '30 × 30 cm', precio: '$3,500 MXN', estado: 'vendida',
@@ -137,7 +145,11 @@
         ],
         tomas: ['es-amor.webp'],
         emision: EMISION,
-        historial: [{ fecha: '6 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+        historial: [
+          { fecha: '6 de marzo de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
+          EXPOSICION,
+          { fecha: '', evento: 'Colección', detalle: 'Colección Daniela Melissa López' }
+        ] },
 
       { id: '2611-08', etiqueta: 'FS-08', titulo: 'Espiral',
         tecnica: 'Acrílico sobre bastidor', medidas: '30 × 40 cm', precio: '$2,222 MXN', estado: 'vendida',
@@ -148,7 +160,11 @@
         ],
         tomas: ['espiral.jpg', 'espiral-detalle-1.jpg', 'espiral-detalle-2.jpg'],
         emision: EMISION,
-        historial: [{ fecha: '2 de abril de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
+        historial: [
+          { fecha: '2 de abril de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' },
+          EXPOSICION,
+          { fecha: '', evento: 'Colección', detalle: 'Colección Oscar Didier Ascencio' }
+        ] },
 
       { id: '2612-01', titulo: 'Ensō',
         tecnica: 'Acrílico sobre manta cruda', medidas: '3 piezas de 64 × 12 cm', precio: '', estado: 'vendida',
