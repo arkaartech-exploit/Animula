@@ -69,7 +69,7 @@
         historial: [{ fecha: '2 de abril de 2026', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-02', etiqueta: 'FS-02', titulo: 'Paisaje Femenina',
-        tecnica: 'Acrílico sobre bastidor', medidas: '50 × 50 cm', precio: '$2,222 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '50 × 50 cm', precio: '$4,444 MXN', estado: 'disponible',
         anio: '2025', pieza: 'Única', firma: 'Al reverso',
         poema: 'Fragmentos de una fiera, la que nace después de intentar domesticarla. Compuesta por luz, oscuridad y la divinidad.',
         relato: [
@@ -108,7 +108,7 @@
         historial: [{ fecha: '11 de septiembre de 2025', evento: 'Creación', detalle: 'Anímula · Flow State' }, EXPOSICION] },
 
       { id: '2611-05', etiqueta: 'FS-05', titulo: 'Untitled I',
-        tecnica: 'Acrílico sobre bastidor', medidas: '50 × 50 cm', precio: '$2,000 MXN', estado: 'disponible',
+        tecnica: 'Acrílico sobre bastidor', medidas: '50 × 50 cm', precio: '$4,444 MXN', estado: 'disponible',
         anio: '2026', pieza: 'Única', firma: 'Al reverso',
         relato: [
           'Todo un proceso llegar aquí, primero un jardín después una sola flor, después lo que sea que puedas encontrar.',
